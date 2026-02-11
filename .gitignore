@@ -1,0 +1,108 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.so
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Next.js
+.next/
+out/
+
+# Build outputs
+dist/
+build/
+*.js.map
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+
+# Downloads
+downloads/
+backend/downloads/
+backend/audio_cache/
+backend/exports/
+*.pdf
+*.pptx
+*.xlsx
+
+# Archive
+archive/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Docker
+*.tar
+
+# Databases - stored in GCS/BigQuery, not git
+*.db
+*.sqlite3
+chroma_db/
+backend/data/chroma/
+backend/data/*.db
+backend/c1_timeseries.db
+REFERENCE_*/
+REFERENCE_*.py
+
+# AI agent local config
+.claude/
+
+# Session worklogs (internal dev journals)
+WORKLOG.md
+WORKLOG_2025.md
+
+# GCP service exports (contain project IDs, service accounts)
+backend/service_config.yaml
+deploy/c1-hub-service.yaml
+
+# Raw GCP operational output
+docs/operations/scheduler_job.txt
+docs/operations/scheduler_request.txt
+
+# Orphaned / scratch files
+inputs/
+nul
+
+# Build artifacts
+*.tsbuildinfo
+
+# Archive folders (dead code)
+backend/app/agents/archive/
+backend/scripts/archive/
+docs/archive/

@@ -1,0 +1,102 @@
+# =============================================================================
+# .gcloudignore - Files to exclude when uploading to Cloud Build
+# =============================================================================
+# Used by: gcloud builds submit
+# Note: GitHub-triggered builds upload from the repo, so this mainly helps
+#       manual deploys. Use .dockerignore for the actual Docker context.
+
+# -----------------------------------------------------------------------------
+# Node.js (rebuilt in Docker)
+# -----------------------------------------------------------------------------
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# -----------------------------------------------------------------------------
+# Python virtual environments (500MB+ each!)
+# -----------------------------------------------------------------------------
+.venv/
+venv/
+backend/venv/
+backend/.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# -----------------------------------------------------------------------------
+# Git and version control
+# -----------------------------------------------------------------------------
+.git/
+.gitignore
+.gitattributes
+
+# -----------------------------------------------------------------------------
+# IDE and editor files
+# -----------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# -----------------------------------------------------------------------------
+# Local data (mounted from GCS at runtime)
+# -----------------------------------------------------------------------------
+backend/data/
+backend/downloads/
+data/
+downloads/
+chroma_db/
+backend/data/chroma/
+*.sqlite3
+*.csv
+*.json
+!package.json
+!package-lock.json
+!tsconfig.json
+
+# -----------------------------------------------------------------------------
+# Archives and backup files
+# -----------------------------------------------------------------------------
+archive/
+*.bak
+*.backup
+
+# -----------------------------------------------------------------------------
+# Documentation and dev files
+# -----------------------------------------------------------------------------
+docs/
+deploy/
+.agent/
+.coderabbit.yaml
+
+# -----------------------------------------------------------------------------
+# Terraform state
+# -----------------------------------------------------------------------------
+deploy/terraform/.terraform/
+*.tfstate
+*.tfstate.backup
+
+# -----------------------------------------------------------------------------
+# Logs and test files
+# -----------------------------------------------------------------------------
+*.log
+logs/
+test_*.py
+eval_notebook.ipynb
+*.ipynb
+
+# -----------------------------------------------------------------------------
+# Environment files (secrets in Cloud Run)
+# -----------------------------------------------------------------------------
+.env
+.env.*
+backend/.env
+
+# Ignore documentation files not needed at runtime
+*.md
+*.txt
+!requirements.txt
+!backend/requirements.txt
